@@ -2,6 +2,7 @@ vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
 
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
+
 if not vim.loop.fs_stat(lazypath) then
   vim.fn.system({
     "git",
@@ -19,21 +20,6 @@ require("core.options")
 require("core.keymaps")
 require("core.plugins")
 require("core.plugin_config")
--- Setup language servers.
-require("lspconfig").html.setup({
-  settings = {
-    html = {
-      format = {
-        templating = true,
-        wrapAttributes = 'auto',
-      },
-      hover = {
-        documentation = true,
-        references = true,
-      },
-    },
-  },
-})
 
 -- Global mappings.
 -- See `:help vim.diagnostic.*` for documentation on any of the below functions

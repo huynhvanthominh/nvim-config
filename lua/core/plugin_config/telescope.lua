@@ -2,7 +2,6 @@ local gfh_actions = require("telescope").extensions.git_file_history.actions
 
 require("telescope").setup({
   -- The rest of your telescope config here
-
   extensions = {
     git_file_history = {
       -- Keymaps inside the picker
@@ -18,6 +17,11 @@ require("telescope").setup({
       -- The command to use for opening the browser (nil or string)
       -- If nil, it will check if xdg-open, open, start, wslview are available, in that order.
       browser_command = nil,
+    },
+  },
+  defaults = {
+    preview = {
+      treesitter = false,
     },
   },
 })
